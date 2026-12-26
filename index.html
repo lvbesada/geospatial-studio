@@ -462,19 +462,36 @@
 
     /* FOOTER */
 
-    footer {
-      background: #293D35;
-      color: #D9DFD2;
-      padding: 25px 0;
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+footer {
+  background: #293D35;
+  color: #D9DFD2;
+  padding: 38px 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
 
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/footer-isolineas.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
 
     /* MOBILE */
 
