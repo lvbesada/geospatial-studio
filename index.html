@@ -4,8 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Geospatial portfolio focused on GIS, spatial analysis, remote sensing and cartographic design.">
-  <title>Geospatial Studio — Spatial thinking, mapped.</title>
+
+  <meta name="description" content="Independent GIS analyst providing spatial analysis, remote sensing, geospatial data management and cartographic solutions. Based in Ushuaia, Argentina.">
+
+  <meta name="theme-color" content="#344C43">
+
+  <title>Geospatial Studio — GIS & Spatial Analysis</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +23,7 @@
       --terracotta: #B8755B;
       --bluegrey: #718A9A;
       --graphite: #343936;
+      --muted: #69716B;
       --line: rgba(52, 76, 67, 0.2);
     }
 
@@ -30,6 +35,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
@@ -44,6 +50,11 @@
       text-decoration: none;
     }
 
+    a:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 5px;
+    }
+
     .container {
       width: min(1160px, 88%);
       margin: auto;
@@ -56,7 +67,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(243, 240, 232, 0.94);
+      background: rgba(243, 240, 232, 0.96);
       backdrop-filter: blur(12px);
     }
 
@@ -73,6 +84,7 @@
       font-size: 17px;
       font-weight: 700;
       letter-spacing: 1.5px;
+      white-space: nowrap;
     }
 
     .brand span {
@@ -83,10 +95,14 @@
       display: flex;
       gap: 28px;
       list-style: none;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -98,27 +114,27 @@
     .hero {
       background: var(--forest);
       color: var(--ivory);
-      padding: 100px 0 76px;
+      padding: 105px 0 76px;
       overflow: hidden;
       position: relative;
     }
 
     .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("./assets/tdf-isolineas.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
-  opacity: 1;
-  pointer-events: none;
-}
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("./assets/tdf-isolineas.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+      opacity: 1;
+      pointer-events: none;
+    }
 
     .hero-content {
       position: relative;
       z-index: 1;
-      max-width: 760px;
+      max-width: 780px;
     }
 
     .eyebrow {
@@ -138,14 +154,14 @@
 
     h1 {
       font-size: clamp(44px, 7vw, 82px);
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 26px;
     }
 
     .hero-description {
       color: #D9DFD2;
       font-size: 16px;
-      max-width: 520px;
+      max-width: 560px;
       margin-bottom: 34px;
     }
 
@@ -200,15 +216,15 @@
 
     .section-number {
       color: var(--terracotta);
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 2px;
       font-weight: 700;
       margin-bottom: 12px;
     }
 
     .section-intro {
-      max-width: 400px;
-      color: #69716B;
+      max-width: 420px;
+      color: var(--muted);
       font-size: 14px;
     }
 
@@ -256,11 +272,11 @@
     }
 
     .hydro-art {
-      background: #718A9A;
+      background: var(--bluegrey);
     }
 
     .tourism-art {
-      background: #87947A;
+      background: var(--sage);
     }
 
     .project-art span {
@@ -293,17 +309,20 @@
     }
 
     .project-info p {
-      color: #69716B;
+      color: var(--muted);
       font-size: 13px;
       margin-bottom: 18px;
     }
 
-    .project-link {
-      font-size: 11px;
+    .project-status {
+      display: inline-block;
+      color: var(--forest);
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--forest);
+      border-bottom: 1px solid var(--terracotta);
+      padding-bottom: 3px;
     }
 
     /* SERVICES */
@@ -379,6 +398,12 @@
       line-height: 1.2;
     }
 
+    .about-panel .eyebrow {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0;
+    }
+
     .about-text h2 {
       color: var(--forest);
       font-size: 42px;
@@ -386,7 +411,7 @@
     }
 
     .about-text p {
-      color: #69716B;
+      color: var(--muted);
       font-size: 14px;
       margin-bottom: 15px;
     }
@@ -404,10 +429,35 @@
       margin-bottom: 20px;
     }
 
-    .contact p {
+    .contact-description {
       color: #D9DFD2;
       font-size: 14px;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 1px solid rgba(243,240,232,0.45);
+      color: var(--ivory);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background: var(--ivory);
+      color: var(--forest);
     }
 
     /* FOOTER */
@@ -476,6 +526,16 @@
         flex-direction: column;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -483,8 +543,9 @@
 
   <header>
     <div class="container">
-      <nav>
+      <nav aria-label="Main navigation">
         <a class="brand" href="#home">GEOSPATIAL<span>.</span>STUDIO</a>
+
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -497,51 +558,74 @@
   </header>
 
   <main>
+
+    <!-- HOME -->
+
     <section class="hero" id="home">
       <div class="container">
+
         <div class="hero-content">
           <p class="eyebrow">GIS · Remote Sensing · Cartography</p>
+
           <h1>Understanding landscapes through spatial data.</h1>
+
           <p class="hero-description">
-            Geospatial analysis and cartographic solutions for geology,
-            environmental studies, tourism and territorial planning.
+            GIS analysis, spatial data and cartographic solutions
+            for geology, environmental studies, tourism and
+            territorial planning.
           </p>
+
           <a class="button" href="#projects">Explore projects ↗</a>
         </div>
 
         <div class="hero-meta">
-          <span>Independent geospatial portfolio</span>
+          <span>Independent GIS analyst</span>
           <span>Ushuaia · Tierra del Fuego · Argentina</span>
         </div>
+
       </div>
     </section>
 
+    <!-- PROJECTS -->
+
     <section id="projects">
       <div class="container">
+
         <div class="section-heading">
           <div>
             <p class="section-number">01 / SELECTED WORK</p>
             <h2>Projects</h2>
           </div>
+
           <p class="section-intro">
-            A selection of spatial analysis, mapping and research projects.
-            Each project connects geographic data with practical questions.
+            Applied geospatial projects combining geographic data,
+            spatial analysis and cartographic communication.
           </p>
         </div>
 
         <div class="projects-grid">
+
           <article class="project-card">
             <div class="project-art hydro-art">
               <span>Water shapes<br>the landscape.</span>
             </div>
+
             <div class="project-info">
-              <p class="project-category">GIS · Hydrology · Terrain analysis</p>
-              <h3>Hydrological analysis</h3>
-              <p>
-                Watershed delineation, drainage network extraction and
-                morphometric analysis using digital elevation models.
+              <p class="project-category">
+                GIS · Hydrology · Terrain analysis
               </p>
-              <span class="project-link">Project in development ↗</span>
+
+              <h3>Watershed & terrain analysis</h3>
+
+              <p>
+                Watershed delineation, drainage network extraction
+                and morphometric analysis using digital elevation
+                models and GIS hydrological tools.
+              </p>
+
+              <span class="project-status">
+                Case study in development
+              </span>
             </div>
           </article>
 
@@ -549,97 +633,162 @@
             <div class="project-art tourism-art">
               <span>Explore places<br>with spatial insight.</span>
             </div>
+
             <div class="project-info">
-              <p class="project-category">Cartography · Tourism · GIS</p>
-              <h3>Tourism cartography</h3>
-              <p>
-                Mapping trails, natural attractions and accessibility
-                to support visitor information and territorial planning.
+              <p class="project-category">
+                Cartography · Tourism · GIS
               </p>
-              <span class="project-link">Project in development ↗</span>
+
+              <h3>Tourism & territorial mapping</h3>
+
+              <p>
+                Spatial representation of trails, natural attractions
+                and geographic features to support visitor
+                information and territorial planning.
+              </p>
+
+              <span class="project-status">
+                Case study in development
+              </span>
             </div>
           </article>
+
         </div>
       </div>
     </section>
 
+    <!-- SERVICES -->
+
     <section class="services" id="services">
       <div class="container">
+
         <div class="section-heading">
           <div>
-            <p class="section-number">02 / WHAT I DO</p>
+            <p class="section-number">02 / WHAT I OFFER</p>
             <h2>Services</h2>
           </div>
+
           <p class="section-intro">
-            Geospatial tools applied across different disciplines
-            and real-world contexts.
+            Geospatial services tailored to research, professional
+            projects and practical decision-making.
           </p>
         </div>
 
         <div class="services-list">
+
           <div class="service">
             <h3>GIS & Spatial Analysis</h3>
             <span>↗</span>
           </div>
+
           <div class="service">
-            <h3>Remote Sensing</h3>
+            <h3>Remote Sensing & Satellite Imagery</h3>
             <span>↗</span>
           </div>
+
           <div class="service">
             <h3>Cartographic Design</h3>
             <span>↗</span>
           </div>
+
           <div class="service">
-            <h3>Geological Applications</h3>
+            <h3>Geospatial Data Management</h3>
             <span>↗</span>
           </div>
+
+          <div class="service">
+            <h3>Geological & Environmental Applications</h3>
+            <span>↗</span>
+          </div>
+
           <div class="service">
             <h3>Tourism & Territorial Planning</h3>
             <span>↗</span>
           </div>
+
         </div>
       </div>
     </section>
 
+    <!-- ABOUT -->
+
     <section id="about">
       <div class="container">
+
         <div class="about-grid">
+
           <div class="about-panel">
-            <p>Every landscape tells a story. Spatial data helps us read it.</p>
+            <p>
+              Every landscape tells a story.
+              Spatial data helps us read it.
+            </p>
+
             <span class="eyebrow">GEOSPATIAL STUDIO</span>
           </div>
 
           <div class="about-text">
             <p class="section-number">03 / ABOUT</p>
-            <h2>About the studio</h2>
+
+            <h2>About</h2>
+
             <p>
-              Geospatial Studio is an independent portfolio exploring
-              the relationship between landscapes, geographic data
-              and spatial analysis.
+              Geospatial Studio is the professional portfolio
+              of an independent GIS analyst based in Ushuaia,
+              Tierra del Fuego, Argentina.
             </p>
+
             <p>
-              Its work brings together GIS, remote sensing and
-              cartographic design, with applications in geology,
-              environmental studies, tourism and territorial planning.
+              My work focuses on geographic information systems,
+              spatial analysis, remote sensing and cartographic
+              design.
             </p>
+
             <p>
-              Based in Ushuaia, Tierra del Fuego, Argentina.
+              I develop geospatial products and analytical
+              solutions for applications in geology,
+              environmental studies, tourism and
+              territorial planning.
             </p>
           </div>
+
         </div>
       </div>
     </section>
 
+    <!-- CONTACT -->
+
     <section class="contact" id="contact">
       <div class="container">
+
         <p class="eyebrow">04 / GET IN TOUCH</p>
+
         <h2>Have a project in mind?</h2>
-        <p>Let's explore what spatial data can do for your project.</p>
-        <a class="button" href="mailto:YOUR-EMAIL@example.com">
-          Get in touch ↗
-        </a>
+
+        <p class="contact-description">
+          For professional inquiries, collaborations and
+          geospatial projects, feel free to get in touch.
+        </p>
+
+        <div class="contact-links">
+
+          <a
+            class="contact-link"
+            href="mailto:YOUR-PROFESSIONAL-EMAIL@example.com">
+            Email ↗
+          </a>
+
+          <a
+            class="contact-link"
+            href="YOUR-LINKEDIN-URL"
+            target="_blank"
+            rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer>
