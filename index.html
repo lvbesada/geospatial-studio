@@ -111,29 +111,31 @@
     /* HERO */
 
     .hero {
-      background: var(--forest);
-      color: var(--ivory);
-      padding: 105px 0 76px;
-      overflow: hidden;
-      position: relative;
-    }
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 105px 0 76px;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+}
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("./assets/footer-isolineas.svg");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
-      pointer-events: none;
-    }
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("./assets/footer-isolineas.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    pointer-events: none;
+}
 
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 780px;
-    }
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+}
 
     .eyebrow {
       font-size: 11px;
